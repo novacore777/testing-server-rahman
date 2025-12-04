@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rahman Video Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        .box {
+            max-width: 500px;
+            margin: auto;
+            background: #222;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            border: none;
+            background: #28a9ff;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #000;
+            font-weight: bold;
+        }
+        video {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎥 Rahman AI Video Generator</h1>
+
+    <div class="box">
+        <input id="prompt" type="text" placeholder="Enter your prompt..." />
+
+        <button onclick="generate()">Generate Video</button>
+
+        <p id="status"></p>
+
+        <video id="resultVideo" controls></video>
+    </div>
+
+    <script>
+        async function generate() {
+            const text = document.getElementById("prompt").value.trim();
+            if (!text) {
+                alert("Bhai prompt likh!");
+                return;
+            }
+
+            document.getElementById("status").innerText = "⏳ Generating video, wait 5–10 seconds...";
+
+            try {
+                // Free working video API
+                const res = await fetch("https://api-inference.huggingface.co/models/stabilityai/stable-video-diffusion-img2vid", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        inputs: text
+                    })
+                });
+
+                const blob = await res.blob();
+                const videoUrl = URL.createObjectURL(blob);
+
+                const video = document.getElementById("resultVideo");
+                video.src = videoUrl;
+                video.style.display = "block";
+
+                document.getElementById("status").innerText = "✔ Video Generated Successfully";
+
+            } catch (e) {
+                document.getElementById("status").innerText = "❌ Error generating video";
+            }
+        }
+    </script>
+
+</body>
+  </html>
