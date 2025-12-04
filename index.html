@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Video Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0e0e0e;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            max-width: 480px;
+            margin: auto;
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #00c8ff;
+            border: none;
+            color: #000;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        video {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🎥 Rahman AI Video Generator</h2>
+
+    <div class="box">
+        <input id="prompt" type="text" placeholder="Enter your prompt..." />
+        <button onclick="generate()">Generate Video</button>
+        <p id="status"></p>
+        <video id="video" controls></video>
+    </div>
+
+    <script>
+        async function generate() {
+            let prompt = document.getElementById("prompt").value.trim();
+            if (!prompt) {
+                alert("Bhai prompt likh!");
+                return;
+            }
+
+            document.getElementById("status").innerText = "⏳ Generating video... please wait";
+
+            // Pollinations free text-to-video API
+            let videoUrl = "https://video.pollinations.ai/prompt/" + encodeURIComponent(prompt);
+
+            let video = document.getElementById("video");
+            video.src = videoUrl;
+            video.style.display = "block";
+
+            document.getElementById("status").innerText = "✔ Video Generated Successfully";
+        }
+    </script>
+
+</body>
+</html>
